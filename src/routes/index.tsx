@@ -74,12 +74,54 @@ function WeddingInvitation() {
     const update = () => setRemaining(countdown(Date.now()));
     update();
     const id = window.setInterval(update, 1000);
-    return () => window.clearInterval(id);
+    
+    // Force mobile viewport on load
+    const viewport = document.querySelector('meta[name="viewport"]');
+    if (viewport) {
+      viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0');
+    }
+    
+    // Force proper scaling on mobile
+    if (window.innerWidth <= 820) {
+      document.documentElement.style.setProperty('width', '100vw', 'important');
+      document.body.style.setProperty('width', '100vw', 'important');
+      document.body.style.setProperty('overflow-x', 'hidden', 'important');
+    }
+    
+    // Trigger music autoplay after small delay
+    const musicTimer = setTimeout(() => {
+      setPlayRequest((n) => n + 1);
+    }, 1500);
+    
+    return () => {
+      window.clearInterval(id);
+      clearTimeout(musicTimer);
+    };
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = hindi ? 'hi' : 'en';
   }, [hindi]);
+
+  // Force mobile layout continuously
+  useEffect(() => {
+    const enforceMobileLayout = () => {
+      if (window.innerWidth <= 820) {
+        document.documentElement.style.width = '100vw';
+        document.body.style.width = '100vw';
+        document.body.style.overflowX = 'hidden';
+      }
+    };
+    
+    enforceMobileLayout();
+    window.addEventListener('resize', enforceMobileLayout);
+    window.addEventListener('orientationchange', enforceMobileLayout);
+    
+    return () => {
+      window.removeEventListener('resize', enforceMobileLayout);
+      window.removeEventListener('orientationchange', enforceMobileLayout);
+    };
+  }, []);
 
   // Lightweight GPU-only GSAP ScrollTrigger choreography (1:1 scrub, no lag)
   useEffect(() => {
