@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Application architecture
+- Keep the invitation at the index route, with wedding sections in src/components/wedding and shared validation/calendar logic in src/lib/wedding.ts, so the bilingual experience has one source of truth.
+- RSVP writes use a validated server function and the generated privileged client only inside its handler; guest responses remain private and local gallery/music uploads stay in the visitor’s tab.
+- Reference supplied media through Lovable Asset pointers to keep binaries out of Git.

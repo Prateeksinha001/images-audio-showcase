@@ -1,0 +1,10 @@
+export function Flower({ className = '' }: { className?: string }) {
+  return <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.4">{Array.from({ length: 12 }, (_, i) => <ellipse key={i} cx="50" cy="29" rx="9" ry="21" transform={`rotate(${i * 30} 50 50)`} />)}<circle cx="50" cy="50" r="12"/><circle cx="50" cy="50" r="6"/></g></svg>;
+}
+export function Toran() {
+  return <svg className="toran" viewBox="0 0 1440 88" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 6 Q120 75 240 6 Q360 75 480 6 Q600 75 720 6 Q840 75 960 6 Q1080 75 1200 6 Q1320 75 1440 6" fill="none" stroke="var(--gold)" strokeWidth="2"/>{Array.from({ length: 61 }, (_, i) => { const x = i * 24; const y = 6 + 30 * Math.sin((i % 10) * Math.PI / 10); return <g key={i} transform={`translate(${x} ${y})`}><path d="M0 0 Q-15 12 0 35 Q12 14 0 0" fill="var(--leaf)"/><path d="M0 3V28" stroke="var(--background)" strokeWidth=".6"/>{i % 2 === 0 && <g transform="translate(0 5)"><circle cy="4" r="7" fill="var(--gold)"/><circle cy="14" r="7" fill="var(--orange)"/><circle cy="24" r="7" fill="var(--gold)"/><circle cy="34" r="6" fill="var(--orange)"/><circle cy="43" r="5" fill="var(--gold)"/></g>}</g>; })}</svg>;
+}
+export function Kalash({ className = '' }: { className?: string }) {
+  return <svg className={className} viewBox="0 0 120 140" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.7"><path d="M42 70C15 88 23 122 60 126C97 122 105 88 78 70Z"/><path d="M39 70H81V62H39Z M29 96H91 M30 103H90 M46 126V132H74V126"/><path d="M60 62C38 37 51 20 60 9C73 24 78 40 60 62Z"/><path d="M57 60C22 58 18 35 20 27C40 30 50 41 57 60Z M63 60C98 58 102 35 100 27C80 30 70 41 63 60Z"/><path d="M51 61C31 50 32 17 35 10C49 22 55 37 51 61Z M69 61C89 50 88 17 85 10C71 22 65 37 69 61Z"/><path d="M49 90L60 80L71 90L60 100Z M49 110L60 100L71 110L60 120Z"/></g></svg>;
+}
+export function Divider() { return <div className="ornament-divider"><span/><Flower/><span/></div>; }
