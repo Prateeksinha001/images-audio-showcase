@@ -90,8 +90,10 @@
     margin-left: auto;
   }
   .hero-content {
-    padding: 108px 28px 54px;
-    gap: 24px;
+    display: flex;
+    flex-direction: column;
+    padding: 96px 24px 54px;
+    gap: 32px;
   }
   .hero-visual {
     max-width: 300px;
@@ -238,11 +240,11 @@
     padding: 5px 14px;
   }
   h1 {
-    font-size: 74px;
+    font-size: clamp(44px, 13vw, 64px);
     margin-top: 16px;
   }
   .ampersand {
-    font-size: 46px;
+    font-size: clamp(32px, 9vw, 46px);
   }
   .hero-buttons {
     flex-direction: row;
@@ -291,7 +293,7 @@
     border-radius: 12px 12px 0 0;
   }
   .countdown {
-    gap: 26px;
+    gap: 14px;
   }
   .countdown strong {
     font-size: 30px;
@@ -326,8 +328,8 @@
     gap: 20px;
   }
   .family-card {
-    display: grid;
-    grid-template-columns: 36% 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 16px;
     padding: 16px;
   }
@@ -420,7 +422,7 @@
     padding: 22px 14px;
   }
   .is-hindi h1 {
-    font-size: 70px;
+    font-size: clamp(42px, 12vw, 60px);
   }
 }
 

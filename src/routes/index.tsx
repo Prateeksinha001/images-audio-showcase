@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Heart, Menu, Music2, Pause, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, Heart, Menu, Sparkles, X } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Diya, Divider, Flower, RoyalCrest, Toran } from '@/components/wedding/ornaments';
@@ -58,7 +58,6 @@ const navigation = [
 function WeddingInvitation() {
   const [hindi, setHindi] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [audioPrompt, setAudioPrompt] = useState(true);
   const [playRequest, setPlayRequest] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [hydrated, setHydrated] = useState(false);
@@ -213,67 +212,7 @@ function WeddingInvitation() {
           </div>
         </footer>
 
-        <MusicDock hindi={hindi} requestPlay={playRequest} onPlaying={setPlaying} />
-
-        {hydrated && (
-          <AnimatePresence>
-            {audioPrompt && (
-              <motion.div
-                className="audio-welcome"
-                initial={reduced ? false : { opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 15 }}
-              >
-                <span className="welcome-audio-icon">
-                  <Music2 size={22} />
-                </span>
-                <div>
-                  <strong>{t('A celebration for all your senses', 'संगीत के साथ उत्सव')}</strong>
-                  <p>
-                    {t(
-                      'Would you like a little music with your invitation?',
-                      'क्या आप निमंत्रण के साथ संगीत सुनना चाहेंगे?',
-                    )}
-                  </p>
-                  <div>
-                    <button
-                      onClick={() => {
-                        setPlayRequest((n) => n + 1);
-                        setAudioPrompt(false);
-                      }}
-                    >
-                      {t('Yes, play our song', 'हाँ, संगीत चलाएँ')}
-                      <Music2 size={12} />
-                    </button>
-                    <button onClick={() => setAudioPrompt(false)}>
-                      {t('Enjoy quietly', 'बिना संगीत देखें')}
-                    </button>
-                  </div>
-                </div>
-                <button
-                  className="audio-dismiss"
-                  aria-label="Dismiss music invitation"
-                  onClick={() => setAudioPrompt(false)}
-                >
-                  <X size={15} />
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        )}
-
-        {playing && (
-          <button
-            className="quick-pause"
-            aria-label="Pause all music"
-            onClick={() => {
-              const element = document.querySelector('audio');
-              element?.pause();
-            }}
-          >
-            <Pause size={14} />
-          </button>
-        )}
+        <MusicDock />
       </div>
     </ClickSparkLayer>
   );
