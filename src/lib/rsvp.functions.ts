@@ -8,7 +8,7 @@ export const submitRSVP = createServerFn({ method: 'POST' }).inputValidator(rsvp
   let notified = false;
   if (!data.trap) {
     const { notifyOwner } = await import('@lovable.dev/email-js');
-    const result = await notifyOwner({ subject: 'New wedding RSVP — Harsh & Saakshi', text: `Name: ${data.name}\nEmail: ${data.email}\nAttending: ${data.attending ? 'Yes' : 'No'}\nGuests: ${data.guests}\nCelebrations: ${data.events.join(', ')}\nMessage: ${data.message}`, replyTo: data.email }, { apiKey: process.env['LOVABLE_API_KEY'], idempotencyKey: `wedding-rsvp-${id}` });
+    const result = await notifyOwner({ subject: 'New wedding RSVP — Saakshi & Harsh', text: `Name: ${data.name}\nEmail: ${data.email}\nAttending: ${data.attending ? 'Yes' : 'No'}\nGuests: ${data.guests}\nCelebrations: ${data.events.join(', ')}\nMessage: ${data.message}`, replyTo: data.email }, { apiKey: process.env['LOVABLE_API_KEY'], idempotencyKey: `wedding-rsvp-${id}` });
     notified = result.sent;
   }
   return { ok: true, id, notified };

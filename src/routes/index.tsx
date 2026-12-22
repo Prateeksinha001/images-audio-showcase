@@ -1,43 +1,280 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, CalendarDays, ChevronDown, Heart, MapPin, Menu, Music2, Pause, Sun, TrainFront, Car, Hotel, X } from 'lucide-react';
+import { ArrowUpRight, Heart, Menu, Music2, Pause, Sparkles, X } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import photo2 from '@/assets/photo2.asset.json';
-import groom from '@/assets/groom.asset.json';
-import bride from '@/assets/bride.asset.json';
-import { Flower, Toran, Kalash, Divider } from '@/components/wedding/ornaments';
+import { Diya, Divider, Flower, RoyalCrest, Toran } from '@/components/wedding/ornaments';
+import {
+  ClickSparkLayer,
+  FloatingMotes,
+  MagneticButton,
+  ScrollProgressGarland,
+  ShinyText,
+} from '@/components/wedding/animations';
+import { WeddingHero } from '@/components/wedding/hero';
+import {
+  CelebrationsSection,
+  FamiliesSection,
+  RitualsSection,
+  VenueSection,
+  WelcomeSection,
+} from '@/components/wedding/sections';
 import { MusicDock } from '@/components/wedding/music';
 import { Gallery } from '@/components/wedding/gallery';
 import { RSVPForm } from '@/components/wedding/rsvp';
-import { countdown, downloadCalendar, events, mapsLink } from '@/lib/wedding';
+import { countdown } from '@/lib/wedding';
+
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [ { title: 'Harsh & Saakshi · A Celebration of Love | January 2027' }, { name: 'description', content: 'With love, the Verma and Sinha families invite you to celebrate Harsh & Saakshi’s wedding, January 22–24, 2027 in Katihar & Purnia, Bihar.' }, { property: 'og:title', content: 'Harsh & Saakshi · You’re invited' }, { property: 'og:description', content: 'Three days of love, traditions and togetherness. January 22–24, 2027 · Katihar & Purnia, Bihar.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' } ] }),
+  head: () => ({
+    meta: [
+      { title: 'Saakshi & Harsh · A Celebration of Love | January 2027' },
+      {
+        name: 'description',
+        content:
+          'With love, The Sinha Family invites you to celebrate Saakshi & Harsh’s wedding, January 22–24, 2027 in Katihar & Purnia, Bihar.',
+      },
+      { property: 'og:title', content: 'Saakshi & Harsh · You’re invited' },
+      {
+        property: 'og:description',
+        content:
+          'Three days of love, traditions and togetherness. January 22–24, 2027 · Katihar & Purnia, Bihar.',
+      },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ],
+  }),
   component: WeddingInvitation,
 });
-const navigation = [{ id: 'our-story', en: 'Our Story', hi: 'हमारी कहानी' }, { id: 'celebrations', en: 'Celebrations', hi: 'समारोह' }, { id: 'families', en: 'Our Families', hi: 'हमारे परिवार' }, { id: 'gallery', en: 'Gallery', hi: 'तस्वीरें' }, { id: 'venue', en: 'Venue', hi: 'शुभ स्थल' }];
+
+const navigation = [
+  { id: 'our-story', en: 'Our Story', hi: 'हमारी कहानी' },
+  { id: 'celebrations', en: 'Celebrations', hi: 'समारोह' },
+  { id: 'families', en: 'Our Families', hi: 'हमारे परिवार' },
+  { id: 'gallery', en: 'Gallery', hi: 'तस्वीरें' },
+  { id: 'venue', en: 'Venue', hi: 'शुभ स्थल' },
+];
+
 function WeddingInvitation() {
-  const [hindi, setHindi] = useState(false); const [menu, setMenu] = useState(false); const [audioPrompt, setAudioPrompt] = useState(true); const [playRequest, setPlayRequest] = useState(0); const [playing, setPlaying] = useState(false); const [hydrated, setHydrated] = useState(false); const [remaining, setRemaining] = useState([0, 0, 0, 0]); const [ritual, setRitual] = useState<number | null>(0); const [petals, setPetals] = useState(true); const reduced = useReducedMotion(); const timeline = useRef<HTMLDivElement>(null);
-  const t = (en: string, hi: string) => hindi ? hi : en;
-  useEffect(() => { setHydrated(true); const update = () => setRemaining(countdown(Date.now())); update(); const id = window.setInterval(update, 1000); return () => window.clearInterval(id); }, []);
-  useEffect(() => { document.documentElement.lang = hindi ? 'hi' : 'en'; }, [hindi]);
-  useEffect(() => { if (reduced) return; gsap.registerPlugin(ScrollTrigger); const context = gsap.context(() => { gsap.fromTo('.timeline-vine', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: timeline.current, start: 'top 80%', end: 'bottom 55%', scrub: 1 } }); }, timeline); return () => context.revert(); }, [reduced]);
-  return <div className={hindi ? 'invitation is-hindi' : 'invitation'}>
-    <header className="navbar"><a className="brand" href="#home" aria-label="Harsh and Saakshi home"><span>H</span><i>&</i><span>S</span><small>THE WEDDING</small></a><nav aria-label="Main navigation" className={menu ? 'nav-links open' : 'nav-links'}>{navigation.map(item => <a key={item.id} href={`#${item.id}`} onClick={() => setMenu(false)}>{hindi ? item.hi : item.en}</a>)}</nav><div className="nav-actions"><button className="language" aria-label="Toggle English and Hindi" onClick={() => setHindi(!hindi)}><span className={!hindi ? 'active' : ''}>ENG</span><i>/</i><span className={hindi ? 'active' : ''}>हिंदी</span></button><a href="#rsvp" className="button primary nav-rsvp">{t('RSVP', 'जवाब दें')}<ArrowUpRight size={14}/></a><button className="mobile-menu" aria-label={menu ? 'Close navigation' : 'Open navigation'} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div></header>
-    <main>
-    <section id="home" className="hero"><Toran/>{petals && !reduced && <div className="petals" aria-hidden="true">{Array.from({length: 10}, (_, i) => <i key={i} style={{ left: `${i * 10 + 3}%`, animationDelay: `${i * 1.7}s`, animationDuration: `${12 + i % 4}s` }}/>)}</div>}<div className="hero-content"><motion.div className="hero-copy" initial={reduced ? false : { opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9 }}><div className="ganesh">|| श्री गणेशाय नमः ||</div><div className="hero-intro"><span/>{t('WITH FULL HEARTS & THE BLESSINGS OF OUR FAMILIES', 'परिवार के आशीर्वाद एवं स्नेह के साथ')}<span/></div><h1><span className="name-line">{Array.from(t('Harsh', 'हर्ष')).map((char, i) => <motion.span key={i} initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .2 + i * .07 }}>{char}</motion.span>)}</span><span className="ampersand">&</span><span className="name-line">{Array.from(t('Saakshi', 'साक्षी')).map((char, i) => <motion.span key={i} initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .4 + i * .07 }}>{char}</motion.span>)}</span></h1><p className="hindi-invite">शुभ विवाह • स्नेह निमंत्रण</p><p className="hero-description">{t('Two hearts. Two families. A lifetime of togetherness.','दो दिल। दो परिवार। जीवन भर का साथ।')}<br/>{t('We invite you to be a part of our forever.','हमारे जीवन की नई शुरुआत में आपका स्नेहिल स्वागत है।')}</p><div className="hero-date"><CalendarDays size={17}/><span>{t('January 22 – 24, 2027', '22 – 24 जनवरी 2027')}</span><i/><span>{t('Katihar & Purnia, Bihar', 'कटिहार एवं पूर्णिया, बिहार')}</span></div><div className="hero-buttons"><a className="button primary" href="#celebrations">{t('Explore the celebrations', 'समारोह देखें')}<ArrowDown size={16}/></a><a className="button text-button" href="#rsvp">{t('Count me in', 'मैं जरूर आऊँगा / आऊँगी')}<Heart size={15}/></a></div><div className="hero-footnote"><span/>{t('A CELEBRATION ROOTED IN TRADITION, WRAPPED IN LOVE', 'परंपरा से जुड़ा, प्यार से सजा उत्सव')}</div></motion.div><motion.div className="hero-visual" initial={reduced ? false : { opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1 }}><Flower className="hero-flower flower-top"/><div className="photo-arch"><img src={photo2.url} alt="Saakshi leaning lovingly on Harsh’s shoulder" fetchPriority="high"/><div className="photo-caption">a lifetime, with you.</div></div><div className="photo-stamp"><Heart size={17}/><span>24 JAN<br/><strong>2027</strong></span></div><Flower className="hero-flower flower-bottom"/><span className="vertical-note">OUR FOREVER BEGINS HERE</span></motion.div></div><div className="hero-bottom"><div className="forever-note"><Flower/><div><span>{t('THE COUNTDOWN TO FOREVER', 'हमेशा के साथ की उलटी गिनती')}</span><p>{t('Every moment brings us closer.', 'हर पल हमें और करीब लाता है।')}</p></div></div><div className="countdown" aria-label="Countdown to wedding">{remaining.map((value, i) => <div key={i}><strong>{hydrated ? String(value).padStart(2, '0') : '—'}</strong><span>{hindi ? ['दिन', 'घंटे', 'मिनट', 'सेकंड'][i] : ['DAYS', 'HOURS', 'MINUTES', 'SECONDS'][i]}</span></div>)}</div><a className="scroll-hint" href="#our-story">{t('Scroll to our story', 'हमारी कहानी पढ़ें')}<ArrowDown size={17}/></a></div></section>
-    <div className="festive-strip" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <span key={i}>स्नेह <Flower/> शुभ विवाह <Flower/> उत्सव <Flower/></span>)}</div>
-    <section id="our-story" className="welcome section"><Kalash className="welcome-kalash"/><span className="eyebrow">{t('A NOTE FROM OUR HEARTS', 'हमारे दिल से एक निमंत्रण')}</span><h2>{t('Some celebrations are a little more special.','कुछ उत्सव बहुत खास होते हैं।')}<br/><em>{t('This one is ours.','यह उत्सव हमारा है।')}</em></h2><p>{t('Dear family and friends,', 'प्रिय परिवारजन एवं मित्रों,')}</p><p>{t('With immense joy and hearts full of gratitude, the Verma and Sinha families invite you to Katihar to celebrate the wedding of Harsh and Saakshi. Come join us for three beautiful days of music, colours, sacred rituals, and the warmth of being together.', 'अपार खुशी और कृतज्ञता के साथ, वर्मा एवं सिन्हा परिवार आपको हर्ष और साक्षी के शुभ विवाह में कटिहार आमंत्रित करते हैं। संगीत, रंगों, पवित्र रीति-रिवाजों और अपनों के साथ तीन सुंदर दिनों का आनंद लें।')}</p><p>{t('Your presence, love, and blessings will turn our most cherished moments into memories we’ll carry for a lifetime.', 'आपकी उपस्थिति, स्नेह और आशीर्वाद हमारे इन अनमोल पलों को जीवन भर की मधुर यादों में बदल देंगे।')}</p><div className="family-signature">{t('With love & warm regards,', 'स्नेह एवं शुभकामनाओं सहित,')}<strong>{t('The Verma & Sinha Families', 'वर्मा एवं सिन्हा परिवार')}</strong></div><Divider/></section>
-    <section id="celebrations" className="celebrations section"><div className="section-heading"><span className="eyebrow">{t('THREE DAYS. A THOUSAND MEMORIES.', 'तीन दिन। हजारों यादें।')}</span><h2>{t('Let the celebrations begin','शुरू हो उत्सव का रंग')}</h2><p>{t('A little colour, a little music, and a whole lot of love.','थोड़े रंग, थोड़ा संगीत और ढेर सारा प्यार।')}</p></div><div className="timeline" ref={timeline}><div className="timeline-vine"/>{events.map((event, index) => <motion.article key={event.title} className={`event-card ${event.color}`} whileHover={reduced ? {} : { y: -7, rotateX: 2, rotateY: -2 }}><div className="event-top"><div className="event-icon">{index === 0 ? <Music2 size={29}/> : index === 1 ? <Sun size={30}/> : <Heart size={29}/>}</div><span className="event-day">{event.day}<small>JAN 2027</small></span></div><span className="event-kicker">{t(['THE BEAUTIFUL BEGINNING', 'A LITTLE SUNSHINE', 'OUR FOREVER'][index] ?? '', ['एक सुंदर शुरुआत', 'हल्दी के रंग', 'जीवन भर का साथ'][index] ?? '')}</span><h3>{hindi ? event.hi : event.title}</h3>{index === 2 && <span className="ceremony-subtitle">{t('Wedding Ceremony', 'विवाह समारोह')}</span>}<p className="event-desc">{hindi ? event.descHi : event.desc}</p><div className="event-details"><p><CalendarDays size={15}/>{hindi ? event.dateHi : event.date}</p><p><MapPin size={15}/>{hindi ? event.locationHi : event.location}</p></div>{event.code ? <span className="dress-code"><i/>{t('Dress code:', 'परिधान:')} <strong>{hindi ? event.codeHi : event.code}</strong></span> : <span className="blessings">{t('Bring your love & blessings', 'अपना प्यार और आशीर्वाद लाएँ')}<Heart size={12}/></span>}<div className="event-links"><a target="_blank" rel="noreferrer" href={mapsLink(event.location)}>{t('Directions', 'दिशा देखें')}<ArrowUpRight size={14}/></a><button onClick={() => downloadCalendar(index)}>{t('Add to calendar', 'कैलेंडर में जोड़ें')}<CalendarDays size={14}/></button></div></motion.article>)}</div><div className="celebration-note"><Flower/><span>{t('Come as family. Leave with a heart full of memories.', 'परिवार बनकर आएँ। यादों से भरा दिल लेकर जाएँ।')}</span><Flower/></div></section>
-    <section id="families" className="families section"><div className="section-heading"><span className="eyebrow">{t('TWO FAMILIES, ONE BEAUTIFUL BOND', 'दो परिवार, एक सुंदर बंधन')}</span><h2>{t('The hearts behind our story','हमारी कहानी के अपने')}</h2></div><div className="family-grid"><article className="family-card"><img src={groom.url} alt="Harsh Verma" loading="lazy"/><div><span className="eyebrow">{t('THE VERMA FAMILY', 'वर्मा परिवार')}</span><h3>{t('Harsh Verma', 'हर्ष वर्मा')}</h3><span className="family-relation">{t('Beloved son of', 'सुपुत्र')}</span><p>{t('Shri Anil Kumar Verma', 'श्री अनिल कुमार वर्मा')}<br/>& {t('Smt. Neelam Devi', 'श्रीमती नीलम देवी')}</p><p className="family-address"><MapPin size={14}/>{t('Shastri Nagar, Madhubani, Purnia, Bihar', 'शास्त्री नगर, मधुबनी, पूर्णिया, बिहार')}</p></div></article><article className="family-card"><img src={bride.url} alt="Saakshi Sinha" loading="lazy"/><div><span className="eyebrow">{t('THE SINHA FAMILY', 'सिन्हा परिवार')}</span><h3>{t('Saakshi Sinha', 'साक्षी सिन्हा')}</h3><span className="family-relation">{t('Beloved daughter of', 'सुपुत्री')}</span><p>{t('Shri Rup Kumar Sinha', 'श्री रूप कुमार सिन्हा')}<br/>& {t('Smt. Neetu Sinha', 'श्रीमती नीतू सिन्हा')}</p><p className="brother">{t('Brother: Prateek Sinha', 'भाई: प्रतीक सिन्हा')}</p><p className="family-address"><MapPin size={14}/>{t('Binodpur, Katihar, Bihar', 'बिनोदपुर, कटिहार, बिहार')}</p></div></article></div></section>
-    <Gallery hindi={hindi}/>
-    <section className="ritual-section section"><div><span className="eyebrow">{t('ROOTED IN OUR CULTURE', 'अपनी संस्कृति से जुड़े')}</span><h2>{t('Traditions that\nbind us together','परंपराएँ जो\nहमें साथ जोड़ती हैं')}</h2><p>{t('From folk melodies to seven sacred vows, every ritual carries a little piece of home.','लोकगीतों से लेकर सात पवित्र वचनों तक, हर रस्म में अपनों का प्यार है।')}</p><Kalash className="ritual-kalash"/></div><div className="ritual-accordion">{[{ title: 'Mehendi & Lok Geet', hi: 'मेहंदी एवं लोकगीत', text: 'Intricate henna adorns the bride’s hands as the family gathers for traditional folk songs. A joyful celebration of love, laughter, and the women who carry our stories.', hiText: 'दुल्हन के हाथों पर मेहंदी सजती है और परिवार पारंपरिक लोकगीत गाता है। स्नेह, हँसी और हमारी संस्कृति का एक सुंदर उत्सव।' }, { title: 'Haldi', hi: 'हल्दी', text: 'Family lovingly applies turmeric to the bride and groom, offering wishes for health, happiness, and an auspicious beginning. Wear yellow and bring your brightest smile.', hiText: 'परिवार प्यार से दूल्हा-दुल्हन को हल्दी लगाता है और स्वास्थ्य, खुशी व शुभ शुरुआत की कामना करता है। पीले परिधान में अपनी मुस्कान साथ लाएँ।' }, { title: 'Shadi & Gathbandhan', hi: 'शादी एवं गठबंधन', text: 'Before the sacred fire, a symbolic knot unites two lives. Seven steps and seven vows mark a promise of companionship, respect, and a lifetime of love.', hiText: 'पवित्र अग्नि के समक्ष गठबंधन दो जीवन को जोड़ता है। सात फेरे और सात वचन साथ, सम्मान और जीवन भर के प्रेम का संकल्प हैं।' }].map((item, i) => <div className="ritual-item" key={item.title}><button aria-expanded={ritual === i} aria-controls={`ritual-${i}`} onClick={() => setRitual(ritual === i ? null : i)}><span className="ritual-number">0{i + 1}</span><h3>{hindi ? item.hi : item.title}</h3><ChevronDown className={ritual === i ? 'rotated' : ''} size={19}/></button><AnimatePresence initial={false}>{ritual === i && <motion.div id={`ritual-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : .3 }}><p>{hindi ? item.hiText : item.text}</p></motion.div>}</AnimatePresence></div>)}</div></section>
-    <section id="venue" className="venue-section section"><div className="section-heading"><span className="eyebrow">{t('ALL ROADS LEAD TO LOVE', 'सभी रास्ते प्यार की ओर')}</span><h2>{t('Meet us in Katihar','कटिहार में मिलेंगे')}</h2><p>{t('A warm welcome awaits you in the heart of Bihar.','बिहार की धरती पर आपका हार्दिक स्वागत है।')}</p></div><div className="venue-grid"><div className="venue-info"><span className="eyebrow">{t('HALDI & WEDDING VENUE', 'हल्दी एवं विवाह स्थल')}</span><h3>{t('Samriddhi Banquet','समृद्धि बैंक्वेट')}</h3><p className="venue-address"><MapPin size={17}/>{t('Gamitola, Katihar, Bihar','गामीटोला, कटिहार, बिहार')}</p><p>{t('January 23 & 24, 2027','23 एवं 24 जनवरी 2027')}</p><a className="button primary" href={mapsLink('Samriddhi Banquet, Gamitola, Katihar')} target="_blank" rel="noreferrer">{t('Open in Google Maps','Google Maps में खोलें')}<ArrowUpRight size={16}/></a><div className="travel-notes"><p><TrainFront/><span><strong>{t('By rail','रेल मार्ग')}</strong>{t('Plan your arrival at Katihar Junction. Check your train schedule before travelling.','कटिहार जंक्शन पहुँचने की योजना बनाएँ। यात्रा से पहले समय-सारणी जाँचें।')}</span></p><p><Car/><span><strong>{t('By road','सड़क मार्ग')}</strong>{t('Katihar is connected by road with Purnia. Confirm your final route on Maps.','कटिहार सड़क मार्ग से पूर्णिया से जुड़ा है। Maps पर अपना मार्ग जाँचें।')}</span></p><p><Hotel/><span><strong>{t('Your stay','ठहरने के लिए')}</strong>{t('Please coordinate your stay and local travel with the hosting families.','ठहरने और स्थानीय यात्रा के लिए परिवार से संपर्क करें।')}</span></p></div></div><div className="venue-map"><iframe title="Samriddhi Banquet location in Katihar" src="https://maps.google.com/maps?q=Samriddhi%20Banquet%20Gamitola%20Katihar&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade"/><div className="map-label"><MapPin size={17}/><span>Samriddhi Banquet<small>Gamitola, Katihar</small></span><a href={mapsLink('Samriddhi Banquet, Gamitola, Katihar')} target="_blank" rel="noreferrer" aria-label="View venue directions"><ArrowUpRight size={21}/></a></div></div></div></section>
-    <RSVPForm hindi={hindi}/>
-    </main><footer><Toran/><div className="footer-monogram">H <i>&</i> S</div><p>{t('Two hearts. One beautiful beginning.','दो दिल। एक सुंदर शुरुआत।')}</p><span>JANUARY 22 – 24, 2027 · KATIHAR & PURNIA, BIHAR</span><Divider/><small>{t('Made with love, for the people we love.','प्यार से बनाया, अपनों के लिए।')} <Heart size={12}/></small><button className="petal-toggle" onClick={() => setPetals(!petals)}>{petals ? t('Pause petals','पंखुड़ियाँ रोकें') : t('Resume petals','पंखुड़ियाँ चलाएँ')}</button></footer>
-    <MusicDock hindi={hindi} requestPlay={playRequest} onPlaying={setPlaying}/>
-    {hydrated && <AnimatePresence>{audioPrompt && <motion.div className="audio-welcome" initial={reduced ? false : { opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 15 }}><span className="welcome-audio-icon"><Music2 size={22}/></span><div><strong>{t('A celebration for all your senses','संगीत के साथ उत्सव')}</strong><p>{t('Would you like a little music with your invitation?','क्या आप निमंत्रण के साथ संगीत सुनना चाहेंगे?')}</p><div><button onClick={() => { setPlayRequest(n => n + 1); setAudioPrompt(false); }}>{t('Yes, play our song','हाँ, संगीत चलाएँ')}<Music2 size={12}/></button><button onClick={() => setAudioPrompt(false)}>{t('Enjoy quietly','बिना संगीत देखें')}</button></div></div><button className="audio-dismiss" aria-label="Dismiss music invitation" onClick={() => setAudioPrompt(false)}><X size={15}/></button></motion.div>}</AnimatePresence>}
-    {playing && <button className="quick-pause" aria-label="Pause all music" onClick={() => { const element = document.querySelector('audio'); element?.pause(); }}><Pause size={14}/></button>}
-  </div>;
+  const [hindi, setHindi] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [audioPrompt, setAudioPrompt] = useState(true);
+  const [playRequest, setPlayRequest] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  const [remaining, setRemaining] = useState([0, 0, 0, 0]);
+  const [ritual, setRitual] = useState<number | null>(0);
+  const [petals, setPetals] = useState(true);
+  const reduced = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const timeline = useRef<HTMLDivElement>(null);
+  const t = (en: string, hi: string) => (hindi ? hi : en);
+
+  useEffect(() => {
+    setHydrated(true);
+    const update = () => setRemaining(countdown(Date.now()));
+    update();
+    const id = window.setInterval(update, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = hindi ? 'hi' : 'en';
+  }, [hindi]);
+
+  // Lightweight GPU-only GSAP ScrollTrigger choreography (1:1 scrub, no lag)
+  useEffect(() => {
+    if (reduced || !rootRef.current) return;
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    const context = gsap.context(() => {
+      gsap.to('.hero-bg-photo', {
+        yPercent: 9,
+        force3D: true,
+        ease: 'none',
+        scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true },
+      });
+      gsap.fromTo(
+        '.timeline-vine',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          force3D: true,
+          ease: 'none',
+          scrollTrigger: { trigger: timeline.current, start: 'top 82%', end: 'bottom 58%', scrub: true },
+        },
+      );
+    }, rootRef);
+
+    return () => context.revert();
+  }, [reduced]);
+
+  return (
+    <ClickSparkLayer>
+      <div ref={rootRef} className={hindi ? 'invitation is-hindi' : 'invitation'}>
+        <header className="navbar">
+          <a className="brand" href="#home" aria-label="Saakshi and Harsh home">
+            <RoyalCrest size="sm" />
+            <span className="brand-wordmark">
+              <strong>
+                S <i>&amp;</i> H
+              </strong>
+              <small>THE WEDDING</small>
+            </span>
+          </a>
+          <nav aria-label="Main navigation" className={menu ? 'nav-links open' : 'nav-links'}>
+            {navigation.map((item) => (
+              <a key={item.id} href={`#${item.id}`} onClick={() => setMenu(false)}>
+                {hindi ? item.hi : item.en}
+              </a>
+            ))}
+          </nav>
+          <div className="nav-actions">
+            <button
+              className="language"
+              aria-label="Toggle English and Hindi"
+              onClick={() => setHindi(!hindi)}
+            >
+              <span className={!hindi ? 'active' : ''}>ENG</span>
+              <i>/</i>
+              <span className={hindi ? 'active' : ''}>हिंदी</span>
+            </button>
+            <MagneticButton href="#rsvp" className="button primary nav-rsvp">
+              {t('RSVP', 'जवाब दें')}
+              <ArrowUpRight size={14} />
+            </MagneticButton>
+            <button
+              className="mobile-menu"
+              aria-label={menu ? 'Close navigation' : 'Open navigation'}
+              onClick={() => setMenu(!menu)}
+            >
+              {menu ? <X /> : <Menu />}
+            </button>
+          </div>
+          <ScrollProgressGarland />
+        </header>
+
+        <main>
+          <WeddingHero
+            hindi={hindi}
+            petals={petals}
+            hydrated={hydrated}
+            remaining={remaining}
+          />
+
+          <div className="festive-strip" aria-hidden="true">
+            <div className="festive-track">
+              {Array.from({ length: 10 }, (_, i) => (
+                <span key={i}>
+                  स्नेह निमंत्रण <Flower spin duration={18} /> शुभ विवाह{' '}
+                  <Flower spin duration={18} /> साक्षी संग हर्ष{' '}
+                  <Sparkles size={14} className="strip-spark" /> मंगल उत्सव{' '}
+                  <Flower spin duration={18} />
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <WelcomeSection hindi={hindi} />
+          <CelebrationsSection hindi={hindi} timelineRef={timeline} />
+          <FamiliesSection hindi={hindi} />
+          <Gallery hindi={hindi} />
+          <RitualsSection hindi={hindi} ritual={ritual} setRitual={setRitual} />
+          <VenueSection hindi={hindi} />
+          <RSVPForm hindi={hindi} />
+        </main>
+
+        <footer className="royal-footer">
+          <FloatingMotes count={18} />
+          <Toran inverted />
+          <div className="footer-inner">
+            <div className="footer-diya-row">
+              <Diya size={58} />
+              <RoyalCrest size="lg" light />
+              <Diya size={58} />
+            </div>
+            <p className="footer-tagline">
+              <ShinyText>
+                {t('Two hearts. One beautiful beginning.', 'दो दिल। एक सुंदर शुरुआत।')}
+              </ShinyText>
+            </p>
+            <span className="footer-meta">
+              JANUARY 22 – 24, 2027 · KATIHAR &amp; PURNIA, BIHAR
+            </span>
+            <Divider light />
+            <small>
+              {t('Made with love, for the people we love.', 'प्यार से बनाया, अपनों के लिए।')}{' '}
+              <Heart size={12} />
+            </small>
+            <p className="footer-credit">{t('Made by Prateek Sinha', 'निर्माता: प्रतीक सिन्हा')}</p>
+            <button className="petal-toggle" onClick={() => setPetals(!petals)}>
+              {petals ? t('Pause petals', 'पंखुड़ियाँ रोकें') : t('Resume petals', 'पंखुड़ियाँ चलाएँ')}
+            </button>
+          </div>
+        </footer>
+
+        <MusicDock hindi={hindi} requestPlay={playRequest} onPlaying={setPlaying} />
+
+        {hydrated && (
+          <AnimatePresence>
+            {audioPrompt && (
+              <motion.div
+                className="audio-welcome"
+                initial={reduced ? false : { opacity: 0, y: 25 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 15 }}
+              >
+                <span className="welcome-audio-icon">
+                  <Music2 size={22} />
+                </span>
+                <div>
+                  <strong>{t('A celebration for all your senses', 'संगीत के साथ उत्सव')}</strong>
+                  <p>
+                    {t(
+                      'Would you like a little music with your invitation?',
+                      'क्या आप निमंत्रण के साथ संगीत सुनना चाहेंगे?',
+                    )}
+                  </p>
+                  <div>
+                    <button
+                      onClick={() => {
+                        setPlayRequest((n) => n + 1);
+                        setAudioPrompt(false);
+                      }}
+                    >
+                      {t('Yes, play our song', 'हाँ, संगीत चलाएँ')}
+                      <Music2 size={12} />
+                    </button>
+                    <button onClick={() => setAudioPrompt(false)}>
+                      {t('Enjoy quietly', 'बिना संगीत देखें')}
+                    </button>
+                  </div>
+                </div>
+                <button
+                  className="audio-dismiss"
+                  aria-label="Dismiss music invitation"
+                  onClick={() => setAudioPrompt(false)}
+                >
+                  <X size={15} />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        )}
+
+        {playing && (
+          <button
+            className="quick-pause"
+            aria-label="Pause all music"
+            onClick={() => {
+              const element = document.querySelector('audio');
+              element?.pause();
+            }}
+          >
+            <Pause size={14} />
+          </button>
+        )}
+      </div>
+    </ClickSparkLayer>
+  );
 }

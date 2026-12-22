@@ -1,10 +1,250 @@
-export function Flower({ className = '' }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.4">{Array.from({ length: 12 }, (_, i) => <ellipse key={i} cx="50" cy="29" rx="9" ry="21" transform={`rotate(${i * 30} 50 50)`} />)}<circle cx="50" cy="50" r="12"/><circle cx="50" cy="50" r="6"/></g></svg>;
+import { useId } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+
+export { Diya, Kalash, PaisleyCorner, ShubhBanner, Toran } from './festive-motifs';
+
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+export function Flower({
+  className = '',
+  spin = false,
+  duration = 32,
+}: {
+  className?: string;
+  spin?: boolean;
+  duration?: number;
+}) {
+  const id = useId();
+  return (
+    <svg
+      className={`${className} ${spin ? 'css-spin-cw' : ''}`}
+      {...(spin ? { style: { animationDuration: `${duration}s` } } : {})}
+      viewBox="0 0 120 120"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id={`${id}-core`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="currentColor" stopOpacity="0.38" />
+          <stop offset="65%" stopColor="currentColor" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="46" fill={`url(#${id}-core)`} />
+      <g stroke="currentColor" strokeWidth="1.25">
+        {Array.from({ length: 12 }, (_, i) => (
+          <path
+            key={`outer-${i}`}
+            d="M60 12 C69 24 70 40 60 52 C50 40 51 24 60 12 Z"
+            fill="currentColor"
+            fillOpacity="0.06"
+            transform={`rotate(${i * 30} 60 60)`}
+          />
+        ))}
+        {Array.from({ length: 12 }, (_, i) => (
+          <path
+            key={`inner-${i}`}
+            d="M60 22 C66 32 66 43 60 50 C54 43 54 32 60 22 Z"
+            transform={`rotate(${i * 30 + 15} 60 60)`}
+          />
+        ))}
+        <circle cx="60" cy="60" r="14" strokeWidth="1.3" />
+        <circle cx="60" cy="60" r="9.5" strokeDasharray="2 2.5" strokeWidth="1" />
+        <circle cx="60" cy="60" r="4.5" fill="currentColor" fillOpacity="0.7" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <circle
+            key={`dot-${i}`}
+            cx="60"
+            cy="7"
+            r="1.7"
+            fill="currentColor"
+            stroke="none"
+            transform={`rotate(${i * 30} 60 60)`}
+          />
+        ))}
+      </g>
+    </svg>
+  );
 }
-export function Toran() {
-  return <svg className="toran" viewBox="0 0 1440 88" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 6 Q120 75 240 6 Q360 75 480 6 Q600 75 720 6 Q840 75 960 6 Q1080 75 1200 6 Q1320 75 1440 6" fill="none" stroke="var(--gold)" strokeWidth="2"/>{Array.from({ length: 61 }, (_, i) => { const x = i * 24; const y = 6 + 30 * Math.sin((i % 10) * Math.PI / 10); return <g key={i} transform={`translate(${x} ${y})`}><path d="M0 0 Q-15 12 0 35 Q12 14 0 0" fill="var(--leaf)"/><path d="M0 3V28" stroke="var(--background)" strokeWidth=".6"/>{i % 2 === 0 && <g transform="translate(0 5)"><circle cy="4" r="7" fill="var(--gold)"/><circle cy="14" r="7" fill="var(--orange)"/><circle cy="24" r="7" fill="var(--gold)"/><circle cy="34" r="6" fill="var(--orange)"/><circle cy="43" r="5" fill="var(--gold)"/></g>}</g>; })}</svg>;
+
+export function MandalaHalo({
+  className = '',
+  size = 540,
+}: {
+  className?: string;
+  size?: number;
+}) {
+  const id = useId();
+  return (
+    <div className={`mandala-halo ${className}`} aria-hidden="true">
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 400 400"
+        fill="none"
+        className="mandala-ring-outer css-spin-cw"
+      >
+        <defs>
+          <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="var(--gold)" stopOpacity="0.9" />
+            <stop offset="50%" stopColor="var(--gold-light)" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.45" />
+          </linearGradient>
+        </defs>
+        <g stroke={`url(#${id}-gold)`}>
+          <circle cx="200" cy="200" r="192" strokeWidth="0.9" strokeDasharray="4 6" />
+          <circle cx="200" cy="200" r="181" strokeWidth="1.2" />
+          <circle cx="200" cy="200" r="154" strokeWidth="0.8" />
+          {Array.from({ length: 24 }, (_, i) => (
+            <path
+              key={`arch-${i}`}
+              d="M200 18 Q214 34 200 50 Q186 34 200 18 Z"
+              fill="var(--gold)"
+              fillOpacity="0.06"
+              strokeWidth="1"
+              transform={`rotate(${i * 15} 200 200)`}
+            />
+          ))}
+          {Array.from({ length: 24 }, (_, i) => (
+            <circle
+              key={`bead-${i}`}
+              cx="200"
+              cy="12"
+              r="2.4"
+              fill="var(--gold)"
+              fillOpacity="0.65"
+              stroke="none"
+              transform={`rotate(${i * 15 + 7.5} 200 200)`}
+            />
+          ))}
+        </g>
+      </svg>
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 400 400"
+        fill="none"
+        className="mandala-ring-inner css-spin-ccw"
+      >
+        <g stroke="var(--gold)">
+          <circle cx="200" cy="200" r="138" strokeWidth="1" strokeDasharray="2 4" opacity="0.7" />
+          <circle cx="200" cy="200" r="106" strokeWidth="1.1" opacity="0.6" />
+          {Array.from({ length: 16 }, (_, i) => (
+            <path
+              key={`lotus-${i}`}
+              d="M200 62 C219 86 218 118 200 136 C182 118 181 86 200 62 Z"
+              fill="var(--primary)"
+              fillOpacity="0.045"
+              strokeWidth="1.05"
+              opacity="0.78"
+              transform={`rotate(${i * 22.5} 200 200)`}
+            />
+          ))}
+          {Array.from({ length: 16 }, (_, i) => (
+            <path
+              key={`tip-${i}`}
+              d="M200 76 L204 88 L200 94 L196 88 Z"
+              fill="var(--gold)"
+              fillOpacity="0.38"
+              stroke="none"
+              transform={`rotate(${i * 22.5} 200 200)`}
+            />
+          ))}
+        </g>
+      </svg>
+    </div>
+  );
 }
-export function Kalash({ className = '' }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 120 140" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.7"><path d="M42 70C15 88 23 122 60 126C97 122 105 88 78 70Z"/><path d="M39 70H81V62H39Z M29 96H91 M30 103H90 M46 126V132H74V126"/><path d="M60 62C38 37 51 20 60 9C73 24 78 40 60 62Z"/><path d="M57 60C22 58 18 35 20 27C40 30 50 41 57 60Z M63 60C98 58 102 35 100 27C80 30 70 41 63 60Z"/><path d="M51 61C31 50 32 17 35 10C49 22 55 37 51 61Z M69 61C89 50 88 17 85 10C71 22 65 37 69 61Z"/><path d="M49 90L60 80L71 90L60 100Z M49 110L60 100L71 110L60 120Z"/></g></svg>;
+
+export function RoyalCrest({
+  size = 'md',
+  className = '',
+  light = false,
+}: {
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+  light?: boolean;
+}) {
+  const reduced = useReducedMotion();
+  const id = useId();
+  const dims = size === 'sm' ? 46 : size === 'lg' ? 128 : 82;
+  const strokeColor = light ? 'var(--gold-light)' : 'var(--gold)';
+  const letterColor = light ? 'var(--ivory)' : 'var(--primary)';
+
+  return (
+    <span
+      className={`royal-crest royal-crest-${size} ${light ? 'is-light' : ''} ${className}`}
+      aria-hidden="true"
+    >
+      <svg width={dims} height={dims} viewBox="0 0 120 120" fill="none">
+        <defs>
+          <linearGradient id={`${id}-foil`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor={light ? '#F5DE9B' : '#B97B18'} />
+            <stop offset="50%" stopColor={light ? '#FFF1C7' : '#E7BA4C'} />
+            <stop offset="100%" stopColor={light ? '#C9962B' : '#8C5910'} />
+          </linearGradient>
+        </defs>
+        <g className="crest-petal-ring">
+          <circle
+            cx="60"
+            cy="60"
+            r="53"
+            stroke={`url(#${id}-foil)`}
+            strokeWidth="1.2"
+            strokeDasharray="3 4"
+          />
+          {Array.from({ length: 12 }, (_, i) => (
+            <path
+              key={`c-p-${i}`}
+              d="M60 4 C64 11 64 16 60 20 C56 16 56 11 60 4 Z"
+              fill={`url(#${id}-foil)`}
+              fillOpacity={light ? '0.68' : '0.42'}
+              transform={`rotate(${i * 30} 60 60)`}
+            />
+          ))}
+        </g>
+        <motion.circle
+          cx="60"
+          cy="60"
+          r="42"
+          stroke={`url(#${id}-foil)`}
+          strokeWidth="1.6"
+          initial={reduced ? false : { pathLength: 0, opacity: 0.4 }}
+          animate={{ pathLength: 1, opacity: 1 }}
+          transition={{ duration: 1.2, ease: EASE_OUT }}
+        />
+        <circle cx="60" cy="60" r="37.5" stroke={strokeColor} strokeWidth="0.7" opacity="0.7" />
+        <path
+          d="M44 26 Q60 17 76 26 Q68 30 60 27 Q52 30 44 26 Z"
+          fill={`url(#${id}-foil)`}
+          opacity="0.85"
+        />
+        <circle cx="60" cy="95" r="2.2" fill={`url(#${id}-foil)`} />
+        <path d="M51 95 H56 M64 95 H69" stroke={strokeColor} strokeWidth="0.9" />
+      </svg>
+      <span className="royal-crest-monogram" style={{ color: letterColor }}>
+        <span>S</span>
+        <i style={{ color: light ? 'var(--gold-light)' : 'var(--gold)' }}>&amp;</i>
+        <span>H</span>
+      </span>
+    </span>
+  );
 }
-export function Divider() { return <div className="ornament-divider"><span/><Flower/><span/></div>; }
+
+export function Divider({ light = false }: { light?: boolean }) {
+  return (
+    <div className={`ornament-divider ${light ? 'is-light' : ''}`}>
+      <span />
+      <svg width="24" height="12" viewBox="0 0 24 12" fill="none" aria-hidden="true">
+        <path d="M0 6 Q8 1 12 6 Q16 11 24 6" stroke="currentColor" strokeWidth="1.1" />
+        <circle cx="12" cy="6" r="1.8" fill="currentColor" />
+      </svg>
+      <Flower spin duration={28} />
+      <svg width="24" height="12" viewBox="0 0 24 12" fill="none" aria-hidden="true">
+        <path d="M0 6 Q8 11 12 6 Q16 1 24 6" stroke="currentColor" strokeWidth="1.1" />
+        <circle cx="12" cy="6" r="1.8" fill="currentColor" />
+      </svg>
+      <span />
+    </div>
+  );
+}
