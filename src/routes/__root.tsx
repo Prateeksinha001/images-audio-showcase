@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" },
+      { name: "viewport", content: "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no" },
       { title: "Saakshi & Harsh · Wedding Invitation" },
       { name: "description", content: "Celebrate the wedding of Saakshi Sinha and Harsh Verma, January 22–24, 2027 in Bihar." },
       { name: "author", content: "Prateek Sinha" },
